@@ -88,8 +88,8 @@ export default function MoviePageContent({ movieId }: MoviePageContentProps) {
   return (
     <div>
       {/* Backdrop Header */}
-      <div className="relative w-full h-[400px] md:h-[500px] lg:h-[600px]">
-        <div className="absolute inset-0">
+      <div className="relative w-full h-[400px] md:h-[500px] lg:h-[600px] bg-black overflow-hidden">
+        <div className="absolute inset-0 relative">
           <Image
             src={backdropUrl}
             alt={movie.title}

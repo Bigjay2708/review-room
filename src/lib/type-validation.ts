@@ -49,3 +49,25 @@ export function isMovieVideo(value: unknown): value is MovieVideo {
     typeof (value as MovieVideo).official === 'boolean'
   );
 }
+
+export interface RouteParams {
+  id: string;
+}
+
+export function isRouteParams(value: unknown): value is RouteParams {
+  if (!value || typeof value !== 'object') return false;
+
+  const params = value as Record<string, unknown>;
+  if (!('id' in params)) return false;
+
+  return typeof params.id === 'string' && params.id.trim() !== '';
+}
+
+export async function validateRouteParams(params: unknown): Promise<RouteParams> {
+  const resolvedParams = params instanceof Promise ? await params : params;
+  
+  if (!isRouteParams(resolvedParams)) {
+    throw new Error('Invalid route parameters');
+  }
+  return resolvedParams;
+}

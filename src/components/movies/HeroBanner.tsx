@@ -13,9 +13,9 @@ interface HeroBannerProps {
 
 const HeroBanner = ({ movie }: HeroBannerProps) => {
   return (
-    <div className="relative w-full h-[500px] md:h-[600px]">
+    <div className="relative w-full h-[500px] md:h-[600px] bg-black overflow-hidden">
       {/* Background Image */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 relative">
         <Image
           src={movie.backdrop_path 
             ? `${process.env.NEXT_PUBLIC_TMDB_IMAGE_BASE_URL || 'https://image.tmdb.org/t/p'}/original${movie.backdrop_path}`

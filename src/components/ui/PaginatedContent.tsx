@@ -30,9 +30,8 @@ const PaginatedContent: React.FC<PaginatedContentProps> = ({
   // Handle page change
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
-    
-    // Update URL
-    const params = new URLSearchParams(searchParams);
+      // Update URL
+    const params = new URLSearchParams(Array.from(searchParams.entries()));
     if (page === 1) {
       params.delete('page'); // Remove page param for page 1 (cleaner URLs)
     } else {

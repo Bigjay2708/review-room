@@ -42,7 +42,6 @@ async function getData(id: string): Promise<{ movie: MovieDetails; videos: Movie
     console.error('getData: id is undefined, null, or empty');
     throw new Error('Invalid movie ID: empty or undefined');
   }
-
   const parsedId = parseInt(id);
   if (isNaN(parsedId) || parsedId <= 0) {
     console.error('getData: Invalid movie ID format or value:', id);
@@ -109,13 +108,19 @@ async function getData(id: string): Promise<{ movie: MovieDetails; videos: Movie
   }
 }
 
-interface PageProps {
+type PageProps = {
   params: { id: string };
-}
+  searchParams?: { [key: string]: string | string[] | undefined };
+};
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  if (!props.params?.id) {
+    console.error('No ID provided in params');
+    notFound();
+  }
+  
   try {
-    const { movie } = await getData(params.id);
+    const { movie } = await getData(props.params.id);
     
     const description = movie.overview
       ? movie.overview.slice(0, 160) + (movie.overview.length > 160 ? '...' : '')
@@ -141,14 +146,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 }
 
-export default async function MovieDetailsPage({ params }: PageProps) {
-  if (!params?.id) {
-    console.error('MovieDetailsPage: No ID provided in params');
+export default async function MovieDetailsPage(props: PageProps) {
+  if (!props.params?.id) {
+    console.error('No ID provided in params');
     notFound();
   }
-
+  console.log('Route params:', props.params);
+  
   try {
-    const { movie, videos } = await getData(params.id);
+    const { movie, videos } = await getData(props.params.id);
     
     console.log('Rendering movie details page:', {
       id: movie.id,
@@ -165,7 +171,7 @@ export default async function MovieDetailsPage({ params }: PageProps) {
         <MovieDetailsPageContent
           movie={movie}
           videos={videos}
-          id={params.id}
+          id={props.params.id}
         />
       </Suspense>
     );
